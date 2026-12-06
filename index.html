@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Europa">
+<meta name="theme-color" content="#0b1422">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Europa Tactica</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="mapwrap">
+  <svg id="map" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="seaGrad" cx="50%" cy="45%" r="70%">
+        <stop offset="0" stop-color="#1d3d5e"/>
+        <stop offset="1" stop-color="#0c1a2c"/>
+      </radialGradient>
+      <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+        <path d="M80 0H0V80" fill="none" stroke="rgba(160,200,255,.07)" stroke-width="1.5"/>
+      </pattern>
+    </defs>
+    <g id="world">
+      <rect id="sea" x="-2000" y="-2000" width="6000" height="5700" fill="url(#seaGrad)"/>
+      <rect x="-2000" y="-2000" width="6000" height="5700" fill="url(#grid)"/>
+      <path id="coast"/>
+      <path id="bgland"/>
+      <g id="lands"></g>
+      <g id="sealinks"></g>
+      <g id="mine"></g>
+      <g id="hl"></g>
+    </g>
+  </svg>
+  <svg id="fx" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="overlay"></div>
+</div>
+
+<header id="hud" hidden></header>
+<div id="banner" hidden></div>
+<section id="panel" hidden></section>
+<div id="toasts"></div>
+<div id="modal" hidden><div class="card" id="modalCard"></div></div>
+
+<div id="title">
+  <div class="title-inner">
+    <div class="logo">
+      <div class="logo-top">EUROPA</div>
+      <div class="logo-sub">TACTICA</div>
+    </div>
+    <p class="tagline">Choisis une nation. Conquiers le continent.</p>
+    <div class="title-btns">
+      <button class="btn big gold" data-act="continue" id="btnContinue" hidden>Continuer la partie</button>
+      <button class="btn big gold" data-act="new" id="btnNew">Nouvelle partie</button>
+      <button class="btn ghost" data-act="help">Comment jouer ?</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/map-data.js"></script>
+<script src="js/flags.js"></script>
+<script src="js/game.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

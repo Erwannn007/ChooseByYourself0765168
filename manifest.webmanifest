@@ -1,0 +1,17 @@
+{
+  "name": "Europa Tactica",
+  "short_name": "Europa",
+  "description": "Jeu de stratégie : choisis une nation et conquiers l'Europe.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1422",
+  "theme_color": "#0b1422",
+  "lang": "fr",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
